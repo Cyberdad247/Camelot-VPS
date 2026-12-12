@@ -192,7 +192,10 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<serde_json::
 }
 
 fn verify_knight_binding(state: &AppState, lease: &CapabilityLease) -> Result<(), String> {
-    match (is_knight_actor(&lease.actor_id), lease.knight_binding.as_ref()) {
+    match (
+        is_knight_actor(&lease.actor_id),
+        lease.knight_binding.as_ref(),
+    ) {
         (false, None) => Ok(()),
         (false, Some(_)) => Err("non-Knight lease contains Knight package binding".into()),
         (true, None) => Err("Knight lease is missing signed package binding".into()),
@@ -244,12 +247,14 @@ async fn issue_lease(
                 Json(json!({ "error": "Knight registry is not configured" })),
             )
         })?;
-        let loaded = registry.load_for_actor(actor, package_id).map_err(|error| {
-            (
-                StatusCode::FORBIDDEN,
-                Json(json!({ "error": format!("Knight package rejected: {error}") })),
-            )
-        })?;
+        let loaded = registry
+            .load_for_actor(actor, package_id)
+            .map_err(|error| {
+                (
+                    StatusCode::FORBIDDEN,
+                    Json(json!({ "error": format!("Knight package rejected: {error}") })),
+                )
+            })?;
         for capability in &request.capabilities {
             if loaded.prohibits(capability) {
                 return Err((
