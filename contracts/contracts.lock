@@ -7,127 +7,177 @@
   "contracts": [
     {
       "path": "contracts/actor.schema.json",
-      "gitBlobSha": "9826f626b27e27cb4be5b473da33bf116f444958",
+      "gitBlobSha": "6ff69ca645402b94faaaec21c116eb6e13191f10",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/arthur-resolution.schema.json",
-      "gitBlobSha": "af576fdb4ba867676a0e6f52dff604a1412f29a0",
+      "gitBlobSha": "e6951adf55ba3f7c2c90df05291fa49cf0225ec6",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/authority-epoch.schema.json",
-      "gitBlobSha": "97ece8eaae96091bad28522b315cc488f7e90818",
+      "gitBlobSha": "e4737621eecb38d5e5bef306182fb391ee31f52c",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/bifrost-envelope.schema.json",
-      "gitBlobSha": "44d5c34e135be5544a3411ed802fcd2bd3d318fe",
+      "gitBlobSha": "23446da4126927017d117dc363fa0c4b2dcf247c",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/context-packet.schema.json",
-      "gitBlobSha": "27cac814a54cad6119368a90ed8a28e0b3def481",
+      "gitBlobSha": "8375111a423c625090e1106967f0de9d650b7da8",
+      "status": "binding-runtime"
+    },
+    {
+      "path": "contracts/enterprise-role.schema.json",
+      "gitBlobSha": "5b4c4e675e9f96746a75874a20a597277da6f73f",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/gideon-verdict.schema.json",
-      "gitBlobSha": "af637f821d9b6deee716069d13ec319704c15291",
+      "gitBlobSha": "5d5f62016ae1ccadc72d55ffd85952f17c267707",
+      "status": "binding-runtime"
+    },
+    {
+      "path": "contracts/knight-package.schema.json",
+      "gitBlobSha": "b572ad14cc2f31ad83c6e48275a8f1fd9b939165",
+      "status": "binding-runtime"
+    },
+    {
+      "path": "contracts/persona.schema.json",
+      "gitBlobSha": "bc1eadd62a1b7c088aa900ee2a31a3ccb07d0d10",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/receipt.schema.json",
-      "gitBlobSha": "88e45080eaabce0150bcac2be3cb39007682d901",
+      "gitBlobSha": "dedf283facf502e026af0ed6cda45dad5183ede5",
+      "status": "binding-runtime"
+    },
+    {
+      "path": "contracts/soul.schema.json",
+      "gitBlobSha": "e4b1bf9e18e5049dbc8cffb597b9400f1b7f6af9",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/task-snapshot.schema.json",
-      "gitBlobSha": "048d2539d3d296a0f3a75e9434232bdb72df30dc",
+      "gitBlobSha": "6ec15bf6a7c630f7e8777f8457170a710985364a",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/vfs-attestation.schema.json",
-      "gitBlobSha": "b31439da45d4b6b9e3ce16fd76b10659f5cadf5c",
+      "gitBlobSha": "b777621130ce964bbb087665a271847baf87371c",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/wasm-execution.schema.json",
-      "gitBlobSha": "5bdd6d6bcd0a2d2d39333e07607b784c5141d59d",
+      "gitBlobSha": "cc6e21eb000c22afe3d2d3576f43d2eae68770eb",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/workspace-event.schema.json",
-      "gitBlobSha": "d554310b53bc61f8a4d9c8597d320a90ce504037",
+      "gitBlobSha": "90b8aa9a3def1116fa47a332173283d9d418eeba",
       "status": "binding-runtime"
     },
     {
       "path": "contracts/schemas/capability-lease.schema.json",
-      "gitBlobSha": "4cd7c1c4cbf628abdfd35486953bc89ad3514f19",
+      "gitBlobSha": "362a32befa6d5e8d87c0f6edd25521795e25e6d0",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/cartridge-manifest.schema.json",
-      "gitBlobSha": "4c0ea56b0b63c509c0cb8e3453fc05d1fa4a19e0",
+      "gitBlobSha": "ab4d79e2ee678d522c404d29e94be62f8cb3612d",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/effect-manifest.schema.json",
-      "gitBlobSha": "784203875d7abe86df958213b8a21cf6f3c5a2ad",
+      "gitBlobSha": "ddbbb573d7622935fa51e69a9ae11aa9b292b6f3",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/gideon-verdict.schema.json",
-      "gitBlobSha": "2545c6f381b06cee8f631722d04912909e6a2701",
+      "gitBlobSha": "5919660e5067a7a8d88879cae2a8fd950d8edfb9",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/ouroboros-loop.schema.json",
-      "gitBlobSha": "d134cf0ef47cb0e935abe2a77967d5abd894a6a5",
+      "gitBlobSha": "2e4139aad562661d2e90f35a51b7ab3bbe985fab",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/receipt.schema.json",
-      "gitBlobSha": "3dfb9421c95613a7cd842419d17de838980bc002",
+      "gitBlobSha": "abf5981c642a959dc9a7c00a6b1cc64e4e5ff08e",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/task-dag.schema.json",
-      "gitBlobSha": "9986a7b879ef9c3471e6da5602253c8a71e6693c",
+      "gitBlobSha": "fd2cbee179db2860ea35462536e54616442c9143",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/ternary-quantization.schema.json",
-      "gitBlobSha": "f52bd26b3d7453f8b1ee338d883bc3bd2bc377ea",
+      "gitBlobSha": "46284b2bbf1989419295a4bc84da4028b5f0854f",
       "status": "grandfathered"
     },
     {
       "path": "contracts/schemas/vfs-attestation.schema.json",
-      "gitBlobSha": "679eb70580c4cfc2524b990eea1a99bfb1b2a182",
+      "gitBlobSha": "0b7d220900c15d5f19c6b7faddd6a273fb98b13c",
       "status": "grandfathered"
     },
     {
       "path": "contracts/v3/enterprise-role.schema.json",
-      "gitBlobSha": "0c123dc9c729a8464b7c93f8de73d0d8c9002e57",
+      "gitBlobSha": "5b4c4e675e9f96746a75874a20a597277da6f73f",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/key-record.schema.json",
+      "gitBlobSha": "e9ca94289999aa4a74ef5b7ac803a7441b421c46",
       "status": "reforge-candidate"
     },
     {
       "path": "contracts/v3/knight-package.schema.json",
-      "gitBlobSha": "5ba174798b6e892fa4e4160ec6e796aa0da2c445",
+      "gitBlobSha": "b572ad14cc2f31ad83c6e48275a8f1fd9b939165",
       "status": "reforge-candidate"
     },
     {
       "path": "contracts/v3/persona.schema.json",
-      "gitBlobSha": "b6059b89392fd65760dac1fd0e2424d4b23f0faf",
+      "gitBlobSha": "bc1eadd62a1b7c088aa900ee2a31a3ccb07d0d10",
       "status": "reforge-candidate"
     },
     {
       "path": "contracts/v3/soul.schema.json",
-      "gitBlobSha": "b233908b607421643d0cdfcc7694cea3d7f2e2a6",
+      "gitBlobSha": "e4b1bf9e18e5049dbc8cffb597b9400f1b7f6af9",
       "status": "reforge-candidate"
     },
     {
       "path": "contracts/v3/spark.schema.json",
-      "gitBlobSha": "13aebd266ad4574e2a2ec1c91d15d79379043ba5",
+      "gitBlobSha": "b57cf80e58522aef1eecc89316728958836504b1",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/telemetry-envelope.schema.json",
+      "gitBlobSha": "b2dc1297a4436c8ecc762d844cf612d706c33e0f",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/ukg-decision.schema.json",
+      "gitBlobSha": "d790b9781fc6d208417129939a6691da9c05ae9d",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/ukg-dictionary.schema.json",
+      "gitBlobSha": "8099fd1d342249faf9ec6a9b1789669bd76df784",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/ukg-lineage.schema.json",
+      "gitBlobSha": "ee7d861ed1653e4ca977130229f41e7ea1917c03",
+      "status": "reforge-candidate"
+    },
+    {
+      "path": "contracts/v3/ukg.schema.json",
+      "gitBlobSha": "0edf44dcaa7d8c3bb7eab03e1d22a26961adf648",
       "status": "reforge-candidate"
     }
   ]
