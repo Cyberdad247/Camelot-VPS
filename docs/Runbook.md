@@ -1,5 +1,8 @@
 # Deployment & Rollback Runbook
 
+For Sentinel, VFS Guardian, node agent, Cloudbrain broker, Shadow and Gideon, use
+[the redeploy script](runbooks/hub-redeploy.md) instead of the steps below.
+
 ## 1. Deployment
 
 ```bash
