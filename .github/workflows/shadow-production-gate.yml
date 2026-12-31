@@ -14,6 +14,8 @@ on:
       - 'infra/systemd/shadowd.service'
       - 'infra/systemd/sentinel.service'
       - 'Cargo.toml'
+      - 'package.json'
+      - 'tsconfig.json'
       - '.github/workflows/shadow-production-gate.yml'
   push:
     branches:
