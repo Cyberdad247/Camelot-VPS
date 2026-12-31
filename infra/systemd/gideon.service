@@ -1,6 +1,6 @@
 [Unit]
 Description=Camelot Gideon Evidence Verifier
-After=network.target
+After=network.target receipt-service.service
 
 [Service]
 Type=simple
@@ -15,6 +15,11 @@ Environment=CAMELOT_GIDEON_HOST=127.0.0.1
 Environment=CAMELOT_GIDEON_PORT=3011
 Environment=CAMELOT_GIDEON_SIGNING_KEY=/var/lib/camelot/gideon/verdict-ed25519.key
 Environment=CAMELOT_AUTHORITY_EPOCH=1
+# Gideon won't start until this file sets CAMELOT_GIDEON_TOKEN,
+# CAMELOT_RECEIPT_PUBLIC_KEY and CAMELOT_VFS_PUBLIC_KEY. If the ledger follows a
+# signed epoch certificate, set CAMELOT_EPOCH_CERTIFICATE_PATH and
+# CAMELOT_EPOCH_PUBLIC_KEY here too, or every result is quarantined once the
+# epoch moves.
 EnvironmentFile=-/etc/camelot/gideon.env
 StateDirectory=camelot/gideon
 UMask=0077

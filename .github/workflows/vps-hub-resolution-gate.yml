@@ -5,6 +5,10 @@ on:
     paths:
       - 'apps/gideon/**'
       - 'apps/arthur/**'
+      - 'crates/camelot-crypto/**'
+      - 'crates/camelot-epoch/**'
+      - 'crates/camelot-receipts/**'
+      - 'crates/camelot-vfs/**'
       - 'apps/task-scheduler/**'
       - 'apps/world-tree-api/**'
       - 'contracts/gideon-verdict.schema.json'
