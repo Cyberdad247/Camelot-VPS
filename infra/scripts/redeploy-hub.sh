@@ -7,6 +7,7 @@
 set -euo pipefail
 
 BACKUP_DIR="${CAMELOT_BACKUP_DIR:-/var/lib/camelot/redeploy}"
+LOCK_FILE="${CAMELOT_LOCK_FILE:-/run/camelot-redeploy.lock}"
 READY_SECONDS="${CAMELOT_READY_SECONDS:-30}"
 # Longer than RestartSec in the unit files, so a crash loop shows up.
 SETTLE_SECONDS="${CAMELOT_SETTLE_SECONDS:-4}"
@@ -153,24 +154,36 @@ build() {
     say "Building from $(git -C "$REPO" log -1 --format='%h %s')"
     # Two jobs at low priority leave room for the services that are running.
     (cd "$REPO" && CARGO_TARGET_DIR="$REPO/target" CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}" \
-        nice -n 19 cargo build --release "${args[@]}")
+        nice -n 19 cargo build --release "${args[@]}") 9<&-
+}
+
+# Two runs at once could overwrite the only good backup. Held until this script ends.
+take_lock() {
+    as_root touch "$LOCK_FILE"
+    as_root chmod 0644 "$LOCK_FILE"
+    exec 9< "$LOCK_FILE"
+    flock --nonblock 9 || fail "another deploy or rollback is running; nothing was changed"
 }
 
 put_program() {
     as_root install -m 0755 "$1" "$2.new" && as_root mv -f "$2.new" "$2"
 }
 
-# Succeeds once the service answers and stays up. A service that was not ready
-# before only has to answer, because what it waits for may still be missing.
+# A service that was not ready before only has to answer, because what it waits
+# for may still be missing.
+good_enough() { [[ "$1" == 200 || ("$2" != 200 && "$1" != 000) ]]; }
+
+# Succeeds once the service answers, stays up and still answers.
 wait_until_up() {
     local service="$1" before="$2" url code pid deadline=$((SECONDS + READY_SECONDS))
     url="$(health_url "$service")"
     while ((SECONDS < deadline)); do
-        code="$(health_code "$url")"
-        if [[ "$code" == 200 || ("$before" != 200 && "$code" != 000) ]]; then
+        if good_enough "$(health_code "$url")" "$before"; then
             pid="$(unit_value "$service" MainPID)"
             sleep "$SETTLE_SECONDS"
             [[ "$pid" != 0 && "$(unit_value "$service" MainPID)" == "$pid" ]] || return 1
+            code="$(health_code "$url")"
+            good_enough "$code" "$before" || continue
             [[ "$code" == 200 ]] || say "NOTE  $service runs but reports not ready ($code), as before"
             return 0
         fi
@@ -255,6 +268,7 @@ main() {
     done
     [[ "$action" =~ ^(check|deploy|rollback)$ ]] || { usage; exit 2; }
     as_root true || fail "this needs root rights, to read settings and restart services"
+    [[ "$action" == check ]] || take_lock
     trap undo_in_progress EXIT
     case "$action" in
         check) check_all "${@:-${SERVICES[@]}}" ;;

@@ -7,7 +7,8 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 export WORK
-export CAMELOT_BACKUP_DIR="$WORK/backup" CAMELOT_READY_SECONDS=2 CAMELOT_SETTLE_SECONDS=0
+export CAMELOT_BACKUP_DIR="$WORK/backup" CAMELOT_LOCK_FILE="$WORK/lock"
+export CAMELOT_READY_SECONDS=2 CAMELOT_SETTLE_SECONDS=0
 export PATH="$WORK/stubs:$PATH"
 TOKEN="a-long-random-secret-for-tests"
 SENTINEL_KEY="$(printf 'a%.0s' {1..64})"
@@ -16,7 +17,7 @@ LEDGER_KEY="$(printf 'c%.0s' {1..64})"
 export SENTINEL_KEY VFS_KEY LEDGER_KEY
 passed=0
 
-# A program's text decides how it behaves: good, crash, loop, unready or hang.
+# A program's text decides how it behaves: good, crash, loop, unready, fade or hang.
 write_systemctl_stub() {
     cat > "$WORK/stubs/systemctl" <<'STUB'
 #!/usr/bin/env bash
@@ -28,10 +29,11 @@ show)
     cat "$unit/$3" 2>/dev/null ;;
 restart)
     echo "restart $(basename "$unit")" >> "$WORK/log"
-    rm -f "$unit/loop"; echo "$RANDOM" > "$unit/MainPID"; echo active > "$unit/ActiveState"
+    rm -f "$unit/loop" "$unit/fade"; echo "$RANDOM" > "$unit/MainPID"; echo active > "$unit/ActiveState"
     case "$(cat "$unit/program/"*)" in
     good*) echo 200 ;; unready*) echo 503 ;;
     loop*) touch "$unit/loop"; echo 200 ;;
+    fade*) touch "$unit/fade"; echo 200 ;;
     hang*) echo 000; kill -"$TEST_SIGNAL" -- "-$(ps -o pgid= $$ | tr -d ' ')" ;;
     *) echo 000 ;;
     esac > "$unit/code" ;;
@@ -45,7 +47,11 @@ write_other_stubs() {
 port="$(sed -E 's/.*127.0.0.1:([0-9]+).*/\1/' <<< "$*")"
 unit="$(cat "$WORK/ports/$port" 2>/dev/null)"
 code="$(cat "$WORK/units/$unit/code" 2>/dev/null || echo 000)"
-if [[ "$*" == *http_code* ]]; then printf '%s' "$code"; exit; fi
+if [[ "$*" == *http_code* ]]; then
+    printf '%s' "$code"
+    [[ ! -f "$WORK/units/$unit/fade" ]] || echo 503 > "$WORK/units/$unit/code"
+    exit
+fi
 [[ "$code" != 000 ]] || exit 7
 case "$unit" in
 sentinel) echo "{\"status\":\"ready\",\"publicKey\":\"$SENTINEL_KEY\"}" ;;
@@ -160,7 +166,7 @@ test_deploy_then_rollback() {
 
 test_bad_version_is_undone() {
     local kind
-    for kind in crash loop unready; do
+    for kind in crash loop unready fade; do
         fresh_hub
         echo "$kind" > "$WORK/new/vfs-guardian"
         run deploy
@@ -183,6 +189,23 @@ test_interrupted_deploy_is_undone() {
         expect "$signal: old one is back" test "$(program gideon)" = "good old"
         expect "$signal: old one runs" test "$(cat "$WORK/units/gideon/code")" = 200
     done
+}
+
+test_one_run_at_a_time() {
+    fresh_hub
+    touch "$WORK/lock"
+    exec 8< "$WORK/lock"
+    flock 8
+    run deploy
+    expect "a second deploy is refused" has "another deploy or rollback is running"
+    run rollback gideon
+    expect "so is a rollback" has "another deploy or rollback is running"
+    expect "nothing ran" test ! -e "$WORK/log"
+    run check
+    expect "check still works" test "$status" = 0
+    exec 8<&-
+    run deploy
+    expect "deploy works afterwards" test "$status" = 0
 }
 
 test_not_ready_before_is_allowed() {
