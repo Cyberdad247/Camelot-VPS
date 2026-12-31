@@ -123,7 +123,15 @@ async fn require_token(
     Ok(next.run(request).await)
 }
 
+/// Bounds are compared as text, so they must be written plainly.
+fn is_plain_resource(resource: &str) -> bool {
+    !resource.contains(['\\', '%']) && !resource.split('/').any(|part| part == "." || part == "..")
+}
+
 fn resource_allowed_for_session(resource: &str, session_id: Uuid) -> bool {
+    if !is_plain_resource(resource) {
+        return false;
+    }
     let shadow_workspace = format!("shadow://{session_id}/workspace");
     let vfs_workspace = format!("vfs://{session_id}");
     let executor = format!("executor://node-agent/{session_id}");
@@ -522,5 +530,26 @@ mod tests {
             "cloudbrain://notebooklm/someone-else/notebook-a",
             session
         ));
+    }
+
+    #[test]
+    fn accepts_only_plainly_written_resources() {
+        let session = Uuid::new_v4();
+        let other = Uuid::new_v4();
+        for resource in [
+            format!("vfs://{session}/../{other}/**"),
+            format!("shadow://{session}/workspace/../../{other}/workspace/**"),
+            format!("cloudbrain://notebooklm/{session}/../{other}/**"),
+            format!("vfs://{session}/./a"),
+            format!("vfs://{session}/%2e%2e/{other}/**"),
+            format!("vfs://{session}/..\\{other}"),
+        ] {
+            assert!(
+                !resource_allowed_for_session(&resource, session),
+                "{resource}"
+            );
+        }
+        let ordinary = format!("vfs://{session}/worktree/.github/v1..v2.md");
+        assert!(resource_allowed_for_session(&ordinary, session));
     }
 }

@@ -66,6 +66,10 @@ impl CapabilityLease {
     }
 
     pub fn resource_allows(&self, resource: &str) -> bool {
+        // Bounds are compared as text, so only plain paths can be compared.
+        if resource.split(['/', '\\']).any(|part| part == "..") {
+            return false;
+        }
         self.resource_bounds.iter().any(|bound| {
             if let Some(prefix) = bound.strip_suffix("/**") {
                 resource == prefix || resource.starts_with(&format!("{prefix}/"))
@@ -143,6 +147,9 @@ mod tests {
         let lease = lease();
         assert!(lease.resource_allows("shadow://abc/workspace/src/main.rs"));
         assert!(!lease.resource_allows("shadow://other/workspace/src/main.rs"));
+        assert!(!lease.resource_allows("shadow://abc/workspace/../notes.md"));
+        assert!(!lease.resource_allows("shadow://abc/workspace/..\\notes.md"));
+        assert!(lease.resource_allows("shadow://abc/workspace/notes..md"));
     }
 
     #[test]
