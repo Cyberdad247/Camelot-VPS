@@ -25,6 +25,8 @@ on:
       - 'Cargo.toml'
       - 'CAMELOT_ARCHITECTURE_OVERVIEW.md'
       - 'Makefile'
+      - 'package.json'
+      - 'tsconfig.json'
       - '.github/workflows/vps-hub-convergence.yml'
   push:
     branches:
