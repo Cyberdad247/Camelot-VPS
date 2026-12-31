@@ -1,0 +1,22 @@
+name: Hub Redeploy Script
+
+on:
+  pull_request:
+    paths:
+      - 'infra/scripts/redeploy-hub*'
+      - '.github/workflows/hub-redeploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    name: Hub Redeploy Script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: shellcheck infra/scripts/redeploy-hub*.sh
+      - name: Test
+        run: infra/scripts/redeploy-hub.test.sh
